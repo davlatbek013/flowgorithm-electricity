@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Main-calculation"/>
+        <attribute name="authors" value="baxod"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 03:36:46 "/>
+        <attribute name="created" value="YmF4b2Q7REVTS1RPUC04NThKMDlHOzIwMjYtMTItMTM7MDY6NTM6NTYgVEs7MjgxMg=="/>
+        <attribute name="edited" value="YmF4b2Q7REVTS1RPUC04NThKMDlHOzIwMjYtMTItMTM7MDc6MTA6NDIgVEs7MTsyOTA5"/>
+        <attribute name="edited" value="QmF4cm9tb3YtRGF2bGF0YmVrO1BDLTEyOzIwMjYtMTItMTU7IjAzOjM2OjQ2ICI7MTszMzk2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="flat, prev, curr, usage, bill" type="Integer" array="False" size=""/>
+            <input variable="prev"/>
+            <input variable="curr"/>
+            <assign variable="usage" expression="curr - prev"/>
+            <if expression="usage &lt;= 100">
+                <then>
+                    <output expression="&quot;&#1054;&#1096;&#1080;&#1073;&#1082;&#1072; &#1087;&#1086;&#1082;&#1072;&#1079;&#1072;&#1085;&#1080;&#1077;&quot;" newline="True"/>
+                </then>
+                <else>
+                    <assign variable="usage" expression="curr - prev"/>
+                    <if expression="usage&lt;=200">
+                        <then>
+                            <assign variable="bill" expression="usage * 600"/>
+                        </then>
+                        <else>
+                            <if expression="curr &lt; prev">
+                                <then>
+                                    <assign variable="bill" expression="100*600+(usage-100)*900"/>
+                                </then>
+                                <else>
+                                    <assign variable="bill" expression="100*600+100*900+(usage-200)*1200"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                    <output expression="&quot;&#1056;&#1072;&#1089;&#1093;&#1086;&#1076;:&quot;&amp; usage &amp;&quot;,&#1082; &#1086;&#1087;&#1083;&#1072;&#1090;&#1077;:&quot;&amp; bill" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
